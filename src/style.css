@@ -1,0 +1,204 @@
+/* --- Основні змінні (Тема: Їжа/Червоний) --- */
+:root {
+    --ion-background-color: #f8f9fa; 
+    --ion-color-base: #ffffff;       
+    --ion-text-color: #212529;      
+    
+    /* Смачний червоний колір для рецептів */
+    --ion-color-primary: #ff6b6b;   
+    --ion-color-primary-shade: #e05555;
+    
+    --ion-color-custom-chip: #e9ecef;
+    --ion-color-custom-chip-contrast: #212529;
+}
+
+/* --- Header/Toolbar --- */
+ion-header ion-toolbar {
+    --background: var(--ion-color-primary);
+    --color: white; 
+}
+
+ion-header ion-title {
+    padding: 0;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: white; 
+}
+
+/* Пошуковий рядок у шапці */
+ion-searchbar {
+    --background: white;
+    --border-radius: 8px;
+    --box-shadow: none;
+    padding-top: 0;
+    padding-bottom: 10px;
+}
+
+/* --- Сітка та Картки (Grid/Card) --- */
+ion-grid {
+    max-width: 1080px; 
+    margin: 0 auto; 
+    --ion-grid-padding: 0; 
+}
+
+ion-row {
+    --ion-grid-column-padding: 10px; 
+    align-items: stretch; /* Щоб картки були однакової висоти */
+}
+
+ion-col {
+    display: flex; 
+    justify-content: center; 
+}
+
+ion-card {
+    background: var(--ion-color-base);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+    border-radius: 12px; 
+    width: 100%; 
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s; 
+    margin: 0; /* Прибираємо стандартні відступи Ionic */
+    position: relative; /* Для позиціонування кнопки видалення */
+}
+
+/* Ефект наведення */
+ion-card:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4); 
+    cursor: pointer;
+}
+
+/* Картинка в картці (Головна сторінка) */
+ion-card ion-img {
+    height: 180px;
+    width: 100%;
+    object-fit: cover; /* Важливо: обрізає фото, щоб не розтягувалося */
+    background-color: #eee;
+}
+
+ion-card-header {
+    padding: 12px;
+}
+
+ion-card-subtitle {
+    color: var(--ion-color-primary);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+}
+
+ion-card-title {
+    color: var(--ion-text-color);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* --- КНОПКИ (СЕРДЕЧКО / СМІТНИК) --- */
+.fav-btn-wrapper, 
+.delete-btn-wrapper, 
+.delete-fav-wrapper {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+    background: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.fav-btn-wrapper ion-icon { font-size: 20px; color: #ff6b6b; }
+.delete-btn-wrapper ion-icon, .delete-fav-wrapper ion-icon { font-size: 20px; color: #dc3545; }
+
+.fav-btn-wrapper:hover, .delete-btn-wrapper:hover, .delete-fav-wrapper:hover {
+    transform: scale(1.1);
+    background: #ffe6e6;
+}
+
+
+/* --- Сторінка Деталей (Recipe Page) - ОНОВЛЕНО --- */
+/* Ця частина відповідає за те, щоб текст не налізав на фото */
+
+.planet-details-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--ion-color-base);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Щоб картинка не вилазила за кути */
+    padding: 0; /* Прибираємо відступи, щоб фото було на всю ширину */
+}
+
+/* Велика картинка зверху */
+.recipe-hero-image {
+    width: 100%;
+    height: 350px; /* Робимо вищою */
+    object-fit: cover;
+    display: block;
+}
+
+/* Блок з текстом під картинкою */
+.recipe-content-box {
+    padding: 25px;
+}
+
+.recipe-content-box h1 {
+    color: var(--ion-text-color);
+    font-weight: 800; /* Жирний шрифт заголовка */
+    font-size: 2rem;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.recipe-category-label {
+    color: var(--ion-color-primary);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.recipe-content-box h3 {
+    margin-top: 25px;
+    color: var(--ion-color-primary);
+    border-bottom: 2px solid #f1f1f1;
+    padding-bottom: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.recipe-content-box p {
+    color: #495057;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Чіпси (теги) */
+ion-chip {
+    --background: var(--ion-color-custom-chip);
+    --color: var(--ion-color-custom-chip-contrast);
+    font-weight: 500;
+    margin-right: 5px;
+}
+
+
+/* --- Модальне вікно (Add Modal) --- */
+ion-modal { --border-radius: 15px; --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+ion-modal ion-toolbar { --background: white; --color: var(--ion-text-color); border-bottom: 1px solid #eee; }
+ion-modal ion-content { --background: #f8f9fa; }
+ion-modal ion-list { background: transparent; padding-top: 10px; }
+ion-modal ion-item { --background: transparent; margin-bottom: 10px; }
+ion-modal ion-label { color: #555 !important; font-weight: 500; }
+ion-modal ion-input, ion-modal ion-textarea { --background: #ffffff; border: 1px solid #ced4da; border-radius: 8px; margin-top: 5px; --padding-start: 10px; }
+#add-photo-btn { --box-shadow: none; margin-top: 5px; }
+#my-recipes-grid ion-col, #fav-grid ion-col { padding: 5px; }

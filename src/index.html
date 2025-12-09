@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Книга Рецептів</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <link rel="stylesheet" href="https://unpkg.com/@ionic/core/css/ionic.bundle.css">
+    <link rel="stylesheet" href="style.css"> 
+
+    <script type="importmap">
+    {
+      "imports": {
+        "@capacitor/core": "https://esm.sh/@capacitor/core@5.5.1",
+        "@capacitor/preferences": "https://esm.sh/@capacitor/preferences@5.0.6",
+        "@capacitor/camera": "https://esm.sh/@capacitor/camera@5.0.7",
+        "@capacitor/dialog": "https://esm.sh/@capacitor/dialog@5.0.6",
+        "@ionic/pwa-elements/loader": "https://esm.sh/@ionic/pwa-elements@3.2.2/loader"
+      }
+    }
+    </script>
+</head>
+<body>
+    <ion-app>
+        <ion-router useHash="true">
+            <ion-route url="/" component="home-page"></ion-route>
+            <ion-route url="/recipe/:id" component="recipe-page"></ion-route>
+            <ion-route url="/my-recipes" component="my-recipes-page"></ion-route>
+            <ion-route url="/favorites" component="favorites-page"></ion-route>
+        </ion-router>
+
+        <ion-router-outlet></ion-router-outlet>
+        
+        <ion-loading></ion-loading>
+
+        <ion-modal id="add-recipe-modal">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-title class="ion-text-center">Новий рецепт</ion-title>
+                </ion-toolbar>
+            </ion-header>
+
+            <ion-content class="ion-padding">
+                <ion-list>
+                    <div class="ion-text-center ion-margin-bottom">
+                        <ion-img id="recipePreviewImage" src="assets/placeholder.png" style="height: 150px; object-fit: cover; background: #eee; border-radius: 8px; margin-bottom: 10px;"></ion-img>
+                        <ion-button id="add-photo-btn" color="secondary" size="small">
+                            <ion-icon slot="start" name="camera"></ion-icon>
+                            Обрати фото / Зробити знімок
+                        </ion-button>
+                        <input type="hidden" id="recipeImageSrc">
+                    </div>
+
+                    <ion-item><ion-label position="stacked">Назва страви*</ion-label><ion-input id="recipeName" required></ion-input></ion-item>
+                    <ion-item><ion-label position="stacked">Категорія (напр. Десерт)</ion-label><ion-input id="recipeCategory"></ion-input></ion-item>
+                    <ion-item><ion-label position="stacked">Кухня (напр. Італійська)</ion-label><ion-input id="recipeArea"></ion-input></ion-item>
+                    
+                    <ion-item><ion-label position="stacked">Інструкція приготування*</ion-label><ion-textarea id="recipeInstructions" rows="6" required></ion-textarea></ion-item>
+                    
+                    <ion-item><ion-label position="stacked">Інгредієнти (через кому)*</ion-label><ion-textarea id="recipeIngredients" placeholder="Борошно, Яйця, Молоко..." required></ion-textarea></ion-item>
+                </ion-list>
+            </ion-content>
+            
+            <ion-footer>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-button id="close-add-modal" color="medium">Скасувати</ion-button>
+                    </ion-buttons>
+                    <ion-buttons slot="end">
+                        <ion-button id="confirm-add-recipe" color="primary" strong="true">Зберегти</ion-button>
+                    </ion-buttons>
+                </ion-toolbar>
+            </ion-footer>
+        </ion-modal>
+    </ion-app>
+
+    <script type="module" src="https://unpkg.com/@ionic/core/dist/ionic/ionic.esm.js"></script>
+    <script nomodule src="https://unpkg.com/@ionic/core/dist/ionic/ionic.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons/dist/ionicons/ionicons.js"></script>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="addRecipeModal.js"></script>
+</body>
+</html>
